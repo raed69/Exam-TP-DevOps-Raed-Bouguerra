@@ -17,16 +17,14 @@ public class ProjectsApiTests : IClassFixture<WebApplicationFactory<Program>>
     [Fact]
     public async Task Get_Health_ReturnsOkAndHealthy()
     {
-        // TODO 1 : Ajouter le paramètre manquant 
-        var response = await _client.GetAsync("............");
+        var response = await _client.GetAsync("/health");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 
     [Fact]
     public async Task Get_AllTasks_ReturnsSuccess()
     {
-        // TODO 2 : Ajouter le paramètre manquant 
-        var response = await _client.GetAsync("..............");
+        var response = await _client.GetAsync("/api/tasks/all");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 
@@ -34,8 +32,7 @@ public class ProjectsApiTests : IClassFixture<WebApplicationFactory<Program>>
     public async Task Get_TaskById_ExistingId_ReturnsOkAndTask()
     {
         var taskToCreate = new TaskItem(0, "Setup CI Pipeline", "To Do", "Urgent");
-        // TODO 3 : Ajouter le paramètre manquant 
-        var postResponse = await _client.PostAsJsonAsync(".................", taskToCreate);
+        var postResponse = await _client.PostAsJsonAsync("/api/tasks/create", taskToCreate);
         var createdTask = await postResponse.Content.ReadFromJsonAsync<TaskItem>();
         var response = await _client.GetAsync($"/api/tasks/{createdTask.Id}");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
@@ -51,8 +48,7 @@ public class ProjectsApiTests : IClassFixture<WebApplicationFactory<Program>>
     public async Task Get_TaskById_NonExistingId_ReturnsNotFound()
     {
         var nonExistingId = 99999;
-        // TODO 4 : Ajouter le paramètre manquant 
-        var response = await _client.GetAsync($"............../{nonExistingId}");
+        var response = await _client.GetAsync($"/api/tasks/{nonExistingId}");
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
@@ -60,8 +56,7 @@ public class ProjectsApiTests : IClassFixture<WebApplicationFactory<Program>>
     public async Task Post_Task_ReturnsCreatedAndValidTask()
     {
         var taskToCreate = new TaskItem(0, "Write Integration Tests", "In Progress", "High");
-        // TODO 5 : Ajouter le paramètre manquant 
-        var response = await _client.PostAsJsonAsync("...........", taskToCreate);
+        var response = await _client.PostAsJsonAsync("/api/tasks/create", taskToCreate);
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         Assert.NotNull(response.Headers.Location);
         var createdTask = await response.Content.ReadFromJsonAsync<TaskItem>();
