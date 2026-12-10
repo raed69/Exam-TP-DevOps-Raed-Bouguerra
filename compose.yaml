@@ -8,19 +8,15 @@ services:
 
   api:
     build: .
-    
-    # TODO 1 : Indiquer que ce service dépend du démarrage de "db"
-    ................
-
-    
-    # TODO 2 : Port conteneur seul sans port hôte fixe pour permettre le scaling
-   .................
-
+    depends_on:
+      - db
+    ports:
+      - "8080"
     networks:
       - tasks_network
 
-    # TODO 3 : Déclarer le volume utilisé dans ce fichier
-   ....................
+volumes:
+  tasks_data:
 
-    # TODO 4 : Déclarer le réseau utilisé dans ce fichier
-      ....................
+networks:
+  tasks_network:

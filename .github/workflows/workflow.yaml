@@ -1,7 +1,10 @@
 name: CompanyProjectsApi CI/CD
 
-# TODO 1 : Définir les déclencheurs
-.........................
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
 
 jobs:
   test:
@@ -9,8 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-      # TODO 2 : La commande de récupération des codes sources 
-        uses: ................
+        uses: actions/checkout@v4
 
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v4
@@ -18,21 +20,15 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore dependencies
-      # TODO 3 : La commande de restauration des dépendances
-        run: .................. src/CompanyProjectsApi/CompanyProjectsApi.csproj
+        run: dotnet restore tests/CompanyProjectsAPI.Tests/CompanyProjectsAPI.Tests.csproj
 
       - name: Run Tests
-      # TODO 4 : La commande de lancement des tests
-        run: .................. tests/CompanyProjectsAPI.Tests/CompanyProjectsAPI.Tests.csproj --configuration Release --no-restore
+        run: dotnet test tests/CompanyProjectsAPI.Tests/CompanyProjectsAPI.Tests.csproj --configuration Release --no-restore
 
   publish:
     name: Build & Push Docker Image
-    # TODO 5 : Dépendance du succès du job précédent
-    ......................
-
-    # TODO 6 : Restreindre l'exécution de ce job uniquement aux événements de type 'push'
-    ........................
-
+    needs: test
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -42,8 +38,7 @@ jobs:
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
-          # TODO 7 : A compléter
-          password: ${{ secrets.......................... }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build and Push Docker image
         uses: docker/build-push-action@v5
